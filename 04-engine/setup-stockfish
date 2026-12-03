@@ -1,0 +1,24 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")/.."
+destination=.tooling/stockfish
+[ -s "$destination/stockfish.js" ] && [ -s "$destination/stockfish.wasm" ] && exit 0
+version=18.0.7
+expected='tJ+bfMAHs4fV7QYiLcHUicx1RzKOQwj8twx/z0iUTauMG+SE3l1rEtRSg+WER81ke3bc5tqKBWEWntUbydkgZg=='
+archive=".tooling/stockfish-$version.tgz"
+mkdir -p .tooling
+stage=$(mktemp -d .tooling/stockfish-install.XXXXXX)
+trap 'rm -rf "$stage"' EXIT HUP INT TERM
+if [ ! -f "$archive" ]; then
+  curl -fsSL "https://registry.npmjs.org/stockfish/-/stockfish-$version.tgz" -o "$stage/download.tgz"
+  archive="$stage/download.tgz"
+fi
+actual=$(openssl dgst -sha512 -binary "$archive" | openssl base64 -A)
+[ "$actual" = "$expected" ] || { echo 'Stockfish archive checksum mismatch.' >&2; exit 1; }
+tar -xzf "$archive" -C "$stage" package/bin/stockfish-18-lite-single.js \
+  package/bin/stockfish-18-lite-single.wasm package/Copying.txt
+mkdir -p "$destination"
+mv "$stage/package/bin/stockfish-18-lite-single.wasm" "$destination/stockfish.wasm"
+mv "$stage/package/Copying.txt" "$destination/Copying.txt"
+mv "$stage/package/bin/stockfish-18-lite-single.js" "$destination/stockfish.js"
+[ "$archive" != ".tooling/stockfish-$version.tgz" ] || rm "$archive"

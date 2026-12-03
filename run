@@ -1,0 +1,13 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")"
+if [ -z "${STOCKFISH_PATH:-}" ] && [ -z "${STOCKFISH_SCRIPT:-}" ]; then
+  command -v node >/dev/null || { echo 'Install Node.js 20+ or set STOCKFISH_PATH to a native executable.' >&2; exit 1; }
+  ./04-engine/setup-stockfish
+fi
+case "${1:-serve}" in
+  serve) exec ./mvnw spring-boot:run ;;
+  test) shift; exec ./mvnw test "$@" ;;
+  package) exec ./mvnw package ;;
+  *) echo 'Usage: ./run [serve|test|package]' >&2; exit 2 ;;
+esac

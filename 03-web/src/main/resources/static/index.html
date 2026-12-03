@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#171b16">
+  <title>Chess Arena</title>
+  <link rel="icon" href="/assets/arena.png" type="image/png">
+  <link rel="stylesheet" href="/assets/arena.css">
+  <script type="module" src="/assets/app.mjs"></script>
+</head>
+<body>
+  <div class="shell">
+    <aside class="rail">
+      <a href="#play" class="brand"><span class="brand-mark" aria-hidden="true">♞</span><span>Chess <strong>Arena</strong></span></a>
+      <nav aria-label="Main navigation">
+        <a href="#play" data-nav="play"><span aria-hidden="true">♞</span>Play</a>
+        <a href="#practice" data-nav="practice"><span aria-hidden="true">✦</span>Practice</a>
+        <a href="#spectate" data-nav="spectate"><span aria-hidden="true">◉</span>Spectate</a>
+        <a href="#games" data-nav="games"><span aria-hidden="true">▤</span>My games</a>
+        <a href="#leaderboard" data-nav="leaderboard"><span aria-hidden="true">♜</span>Leaderboard</a>
+        <a href="#admin" data-nav="admin" hidden><span aria-hidden="true">⚙</span>Admin</a>
+      </nav>
+    </aside>
+    <main class="main" id="main">
+      <header class="topbar">
+        <span class="breadcrumb" id="breadcrumb">Play</span>
+        <div id="session"></div>
+      </header>
+      <div id="page" class="page" aria-busy="true"><p class="muted">Opening the arena…</p></div>
+    </main>
+  </div>
+  <div id="toast" role="status" aria-live="polite" hidden></div>
+  <dialog id="auth" aria-labelledby="auth-title"></dialog>
+  <dialog id="choice" aria-labelledby="choice-title"></dialog>
+</body>
+</html>

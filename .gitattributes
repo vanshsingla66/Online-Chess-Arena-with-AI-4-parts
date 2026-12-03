@@ -1,0 +1,4 @@
+*.sh text eol=lf
+/run text eol=lf
+/mvnw text eol=lf
+/04-engine/setup-stockfish text eol=lf
